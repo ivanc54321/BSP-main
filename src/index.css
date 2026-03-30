@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Manrope", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  
+  --color-brand-lime: var(--color-brand-lime);
+  --color-brand-dark: var(--color-brand-dark);
+  
+  --color-surface-bg: var(--color-surface-bg);
+  --color-surface-low: var(--color-surface-low);
+  --color-surface-high: var(--color-surface-high);
+  --color-surface-highest: var(--color-surface-highest);
+  
+  --color-text-main: var(--color-text-main);
+  --color-text-muted: var(--color-text-muted);
+}
+
+:root {
+  --color-brand-lime: #C6E15A;
+  --color-brand-dark: #516200;
+  
+  --color-surface-bg: #f8f6f2;
+  --color-surface-low: #f2f1ec;
+  --color-surface-high: #e4e2de;
+  --color-surface-highest: #deddd8;
+  
+  --color-text-main: #2e2f2c;
+  --color-text-muted: #5c5c59;
+}
+
+.dark {
+  --color-brand-lime: #C6E15A;
+  --color-brand-dark: #d8f566;
+  
+  --color-surface-bg: #121212;
+  --color-surface-low: #1e1e1e;
+  --color-surface-high: #2c2c2c;
+  --color-surface-highest: #3a3a3a;
+  
+  --color-text-main: #f8f6f2;
+  --color-text-muted: #a0a0a0;
+}
+
+body {
+  background-color: var(--color-surface-bg);
+  color: var(--color-text-main);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headline);
+}
+
+/* Hide scrollbar for cleaner look */
+/* UI Polish: Enhanced scrollbar to match theme */
+::-webkit-scrollbar {
+  width: 6px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-surface-highest) 50%, transparent);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-lime);
+}
+
+/* UI Polish: Background atmospheric gradient */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background-image: radial-gradient(circle at 50% 10%, color-mix(in srgb, var(--color-brand-lime) 5%, transparent) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.dark body::before {
+  background-image: radial-gradient(circle at 50% 10%, color-mix(in srgb, var(--color-surface-highest) 30%, transparent) 0%, transparent 60%);
+}
+
+/* UI Polish: Accent word gradient/glow */
+.accent-word {
+  background: linear-gradient(135deg, var(--color-brand-lime), var(--color-brand-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  text-shadow: 0 0 20px color-mix(in srgb, var(--color-brand-lime) 20%, transparent);
+}
+
+/* UI Polish: glass effect panels */
+.glass-panel {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background-color: color-mix(in srgb, var(--color-surface-bg) 70%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* UI Polish: Hover states and animations */
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* UI Polish: Shimmer sweep on buttons */
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.shimmer-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+  transform: skewX(-20deg);
+  transition: all 0.5s ease;
+}
+.shimmer-btn:hover::after {
+  left: 150%;
+}
+.shimmer-btn:active {
+  transform: scale(0.97);
+}
+
+/* UI Polish: Smooth glowing border focus for inputs */
+input:focus, textarea:focus {
+  box-shadow: 0 0 15px color-mix(in srgb, var(--color-brand-lime) 40%, transparent) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* UI Polish: Staggered entrance animations handled by framer-motion in App.tsx, but basic transitions enforced */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
